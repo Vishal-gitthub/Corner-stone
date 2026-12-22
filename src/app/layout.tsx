@@ -2,12 +2,14 @@
 
 import type { Metadata } from "next";
 import { Aleo, Lexend_Deca } from "next/font/google";
+
 import "./globals.css";
 import Navbar from "./components/Layout/Navbar";
 import Footer from "./components/Layout/Footer";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { sitewideJsonLd, SITE_URL } from "@/lib/site";
 import StructuredData from "@/components/seo/StructuredData";
+import Script from "next/script";
 
 // Font config
 const lexend = Lexend_Deca({
@@ -24,7 +26,8 @@ const aleo = Aleo({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "The Cornerstone Pub | Port Melbourne Pub, Dining & Function Venue",
+    default:
+      "The Cornerstone Pub | Port Melbourne Pub, Dining & Function Venue",
     template: "%s | The Cornerstone Pub",
   },
   description:
@@ -60,7 +63,12 @@ export const metadata: Metadata = {
     siteName: "The Cornerstone Pub",
     type: "website",
     locale: "en_AU",
-    images: [{ url: "/home/corner-outside-scaled.png", alt: "The Cornerstone Pub in Port Melbourne" }],
+    images: [
+      {
+        url: "/home/corner-outside-scaled.png",
+        alt: "The Cornerstone Pub in Port Melbourne",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -91,6 +99,37 @@ export default function RootLayout({
           <div className="flex-1">{children}</div>
           <Footer />
         </MotionProvider>
+
+        <Script
+          id="facebook-pixel"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];
+      t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '754096241983262');
+      fbq('track', 'PageView');
+    `,
+          }}
+        />
+
+        <noscript>
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            src="https://www.facebook.com/tr?id=754096241983262&ev=PageView&noscript=1"
+            alt=""
+          />
+        </noscript>
       </body>
     </html>
   );
